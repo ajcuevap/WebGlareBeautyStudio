@@ -366,9 +366,9 @@
     cinta.replaceChildren(...[...mitad, ...mitad].map((t) => crear('span', { text: t })));
   }
 
-  // Datos en vivo desde el panel (AJAX). Si el servidor tarda en despertar, se muestra primero
-  // contenido.json y luego se actualiza con lo último que guardó el panel.
-  const EN_VIVO = '/panel/api/publico/contenido';
+  // Datos en vivo desde el servidor del panel (AJAX, directo a Render: <meta name="glare-servidor">).
+  // Si el servidor tarda en despertar, se muestra primero contenido.json y luego se actualiza con lo último que guardó el panel.
+  const EN_VIVO = `${document.querySelector('meta[name="glare-servidor"]').content}/panel/api/publico/contenido`;
   const ESPERA_EN_VIVO_MS = 3500;
 
   async function obtenerDatos() {
